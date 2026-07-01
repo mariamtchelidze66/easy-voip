@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# EasyVoIP — uninstaller
+# EasyVoIP - uninstaller
 #
 #   wget -qO- https://raw.githubusercontent.com/mariamtchelidze66/easy-voip/main/uninstall.sh | bash
 #
@@ -24,12 +24,12 @@ ask(){ local __p="$2" __d="${3:-}" __in
 
 clear || true
 c '1;35' "======================================"
-c '1;35' "   EasyVoIP  —  uninstaller"
+c '1;35' "   EasyVoIP  -  uninstaller"
 c '1;35' "======================================"
 echo
 warn "This will STOP and REMOVE the Asterisk VoIP server on this machine."
 ask CONFIRM "Are you sure? (yes/no)" "no"
-[ "$CONFIRM" = "yes" ] || { warn "aborted — nothing changed"; exit 0; }
+[ "$CONFIRM" = "yes" ] || { warn "aborted - nothing changed"; exit 0; }
 
 CONFD=/etc/asterisk
 TS="$(date +%Y%m%d-%H%M%S)"
@@ -67,7 +67,7 @@ if [ "$CLOSEFW" = "yes" ]; then
     firewall-cmd --reload >/dev/null 2>&1 || true
     ok "firewalld rules removed"
   else
-    warn "no active ufw/firewalld detected — skipped"
+    warn "no active ufw/firewalld detected - skipped"
   fi
 fi
 

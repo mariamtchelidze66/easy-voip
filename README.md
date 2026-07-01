@@ -1,7 +1,7 @@
 # EasyVoIP
 
 One command sets up your own **internal VoIP phone server** (Asterisk 20 / PJSIP).
-Users on the server get extensions and call each other over the internet or LAN —
+Users on the server get extensions and call each other over the internet or LAN -
 no real phone number and no external trunk required.
 
 ## Install
@@ -17,14 +17,14 @@ The installer asks you for:
 - the public/LAN IP phones will reach the server on (auto-detected)
 - the SIP port (default `5060/udp`)
 - the RTP media port range (default `10000-20000/udp`)
-- an optional **domain** — if its DNS already points to the server, a free
+- an optional **domain** - if its DNS already points to the server, a free
   Let's Encrypt certificate is fetched and **encrypted SIP (TLS 5061 + WebRTC/WSS 8089)** is turned on automatically
 - how many extensions to create, and **each extension's own password**
 
 ## What it fixes for you automatically
 
 These are the exact things that break a hand-built Asterisk and give you *no audio*
-or *unregistered phones* — all handled up front:
+or *unregistered phones* - all handled up front:
 
 - `chown asterisk:asterisk` on every config (otherwise endpoints never load)
 - full `systemctl restart` (a `pjsip reload` does **not** pick up new endpoints)
@@ -34,14 +34,14 @@ or *unregistered phones* — all handled up front:
 
 ## Using it
 
-Point any SIP softphone (Zoiper, Linphone, Groundwire, …) at the server:
+Point any SIP softphone (Zoiper, Linphone, Groundwire, ...) at the server:
 
 - **Server / Domain**: your IP or domain
 - **Username**: the extension number (e.g. `101`)
 - **Password**: the one you set during install
 - **Transport**: UDP (or TLS 5061 if you enabled a domain)
 
-**Test audio:** register one phone and dial `600` — the echo test plays your
+**Test audio:** register one phone and dial `600` - the echo test plays your
 voice back. **Two-way call:** register two phones and dial one extension from the other.
 
 ## Uninstall

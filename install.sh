@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 #
-# EasyVoIP — one-command internal VoIP server (Asterisk 20 / PJSIP)
+# EasyVoIP - one-command internal VoIP server (Asterisk 20 / PJSIP)
 #
 #   Install:  wget -qO- https://raw.githubusercontent.com/mariamtchelidze66/easy-voip/main/install.sh | bash
 #
 # Builds a working internal SIP calling server between users on THIS machine
-# (extensions call each other — no real phone number / external trunk needed).
+# (extensions call each other - no real phone number / external trunk needed).
 #
 # Every problem hit during the original hand-install is fixed here up front:
 #   - chown asterisk on all .conf  (else endpoints never load / calls fail)
@@ -14,7 +14,7 @@
 #   - NAT rewrite + external IP set (else audio never reaches phones behind NAT)
 #
 # You choose the SIP port and every extension password at install time.
-# Optional: give a domain — if its DNS already points here, we grab a free
+# Optional: give a domain - if its DNS already points here, we grab a free
 # Let's Encrypt certificate and turn on encrypted SIP (TLS 5061 + WSS 8089).
 #
 set -euo pipefail
@@ -35,10 +35,10 @@ askpw(){ # askpw <var> <prompt>   (hidden, non-empty, confirmed)
   local __p="$2" __a __b
   while :; do
     read -rsp "$__p: " __a </dev/tty; echo
-    [ -z "$__a" ] && { warn "empty — try again"; continue; }
+    [ -z "$__a" ] && { warn "empty - try again"; continue; }
     read -rsp "  confirm: " __b </dev/tty; echo
     [ "$__a" = "$__b" ] && { printf -v "$1" '%s' "$__a"; break; }
-    warn "did not match — try again"
+    warn "did not match - try again"
   done
 }
 
@@ -47,7 +47,7 @@ command -v apt-get >/dev/null 2>&1 || { err "this installer targets Debian/Ubunt
 
 clear || true
 c '1;35' "======================================"
-c '1;35' "   EasyVoIP  —  internal SIP server"
+c '1;35' "   EasyVoIP  -  internal SIP server"
 c '1;35' "======================================"
 echo
 
@@ -116,7 +116,7 @@ if [ -n "$DOMAIN" ]; then
         cp "$CERT_DIR/privkey.pem"   /etc/asterisk/keys/privkey.pem
         chown -R asterisk:asterisk /etc/asterisk/keys
         TLS_ENABLED=1
-        ok "SSL certificate installed — encrypted SIP will be enabled"
+        ok "SSL certificate installed - encrypted SIP will be enabled"
       fi
     else
       warn "certbot failed (port 80 busy or rate limit). Continuing WITHOUT SSL."
@@ -138,7 +138,7 @@ ok "Existing configs backed up (*.bak-$TS)"
 info "Writing pjsip.conf ..."
 {
 cat <<EOF
-; EasyVoIP — generated $TS
+; EasyVoIP - generated $TS
 [transport-udp]
 type=transport
 protocol=udp
@@ -269,7 +269,7 @@ elif command -v firewall-cmd >/dev/null 2>&1 && firewall-cmd --state >/dev/null 
   firewall-cmd --reload >/dev/null 2>&1 || true
   ok "firewalld ports opened"
 else
-  warn "no active ufw/firewalld — ensure $SIPPORT/udp and $RTPMIN-$RTPMAX/udp are open in your cloud firewall."
+  warn "no active ufw/firewalld - ensure $SIPPORT/udp and $RTPMIN-$RTPMAX/udp are open in your cloud firewall."
 fi
 
 # ---------- auto-renew SSL (reload asterisk on renewal) ----------
@@ -286,7 +286,7 @@ HOOK
   ok "SSL auto-renewal hook installed"
 fi
 
-# ---------- restart (NOT reload — reload misses new objects) ----------
+# ---------- restart (NOT reload - reload misses new objects) ----------
 info "Restarting Asterisk ..."
 systemctl enable asterisk >/dev/null 2>&1 || true
 systemctl restart asterisk
@@ -297,7 +297,7 @@ echo
 if systemctl is-active --quiet asterisk; then
   ok "Asterisk service is active"
 else
-  err "Asterisk did not start — check: journalctl -u asterisk -n50"; exit 1
+  err "Asterisk did not start - check: journalctl -u asterisk -n50"; exit 1
 fi
 
 info "Loaded endpoints:"

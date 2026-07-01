@@ -44,6 +44,16 @@ Point any SIP softphone (Zoiper, Linphone, Groundwire, …) at the server:
 **Test audio:** register one phone and dial `600` — the echo test plays your
 voice back. **Two-way call:** register two phones and dial one extension from the other.
 
+## Uninstall
+
+```bash
+wget -qO- https://raw.githubusercontent.com/mariamtchelidze66/easy-voip/main/uninstall.sh | bash
+```
+
+Asks before deleting, backs your configs up to `/root/easyvoip-backup-<date>` first,
+then stops the service, removes the package, deletes the configs/keys, closes the
+firewall ports it opened, and removes the SSL auto-renew hook.
+
 ## Manage
 
 ```bash

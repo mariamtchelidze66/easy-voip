@@ -43,7 +43,7 @@ ok "service stopped and disabled"
 # ---------- backup configs before deleting ----------
 if [ -d "$CONFD" ]; then
   BK="/root/easyvoip-backup-$TS"
-  mkdir -p "$BK"
+  mkdir -p "$BK"; chmod 700 "$BK"
   cp -a "$CONFD"/*.conf "$BK"/ 2>/dev/null || true
   [ -d "$CONFD/keys" ] && cp -a "$CONFD/keys" "$BK"/ 2>/dev/null || true
   ok "configs backed up to $BK"

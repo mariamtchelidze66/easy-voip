@@ -254,7 +254,10 @@ fi
 # ---------- THE fix that broke it last time: ownership ----------
 info "Fixing config ownership (asterisk user)..."
 chown -R asterisk:asterisk "$CONFD"
-ok "chown asterisk done"
+# lock down files that hold plaintext passwords (Debian default is 0640)
+chmod 640 "$CONFD"/pjsip.conf 2>/dev/null || true
+[ -d "$CONFD/keys" ] && { chmod 750 "$CONFD/keys"; chmod 640 "$CONFD/keys"/* 2>/dev/null || true; }
+ok "chown asterisk + chmod 640 on secrets done"
 
 # ---------- firewall: open SIP + RTP (else no / one-way audio) ----------
 if command -v ufw >/dev/null 2>&1 && ufw status 2>/dev/null | grep -q "Status: active"; then

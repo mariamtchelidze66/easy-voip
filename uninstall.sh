@@ -71,6 +71,21 @@ if [ "$CLOSEFW" = "yes" ]; then
   fi
 fi
 
+# ---------- remove web panel (nginx site + page) if present ----------
+if [ -e /etc/nginx/sites-enabled/easyvoip ] || [ -d /var/www/easyvoip ]; then
+  info "Removing web panel ..."
+  rm -f /etc/nginx/sites-enabled/easyvoip /etc/nginx/sites-available/easyvoip
+  rm -rf /var/www/easyvoip
+  systemctl reload nginx >/dev/null 2>&1 || true
+  if command -v ufw >/dev/null 2>&1 && ufw status 2>/dev/null | grep -q "Status: active"; then
+    ufw delete allow 8443/tcp >/dev/null 2>&1 || true
+  elif command -v firewall-cmd >/dev/null 2>&1 && firewall-cmd --state >/dev/null 2>&1; then
+    firewall-cmd --remove-port=8443/tcp --permanent >/dev/null 2>&1 || true
+    firewall-cmd --reload >/dev/null 2>&1 || true
+  fi
+  ok "web panel removed (nginx package left installed)"
+fi
+
 # ---------- remove SSL renew hook ----------
 if [ -f /etc/letsencrypt/renewal-hooks/deploy/easyvoip.sh ]; then
   rm -f /etc/letsencrypt/renewal-hooks/deploy/easyvoip.sh

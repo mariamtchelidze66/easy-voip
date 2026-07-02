@@ -6,11 +6,23 @@ no real phone number and no external trunk required.
 
 ## Install
 
+**A) Softphone apps** (Zoiper / Linphone on a phone or computer):
+
 ```bash
 wget -qO- https://raw.githubusercontent.com/mariamtchelidze66/easy-voip/main/install.sh | bash
 ```
 
+**B) Browser calling panel** (call from a web page, no app to install):
+
+```bash
+wget -qO- https://raw.githubusercontent.com/mariamtchelidze66/easy-voip/main/install.sh | bash -s -- --panel
+```
+
 Run it as **root** on a fresh Debian/Ubuntu server.
+
+> The `--panel` option requires a **domain** pointed at the server. Browsers
+> only allow microphone access over HTTPS, so the panel needs a real
+> Let's Encrypt certificate. Without a domain, use option A (softphone apps).
 
 The installer asks you for:
 
@@ -33,6 +45,18 @@ or *unregistered phones* - all handled up front:
 - SSL auto-renewal hook that reloads Asterisk when the cert renews
 
 ## Using it
+
+### Browser panel (option B)
+
+Open `https://your-domain:8443` in any modern browser, enter an extension
+number and its password, press **Connect**, then type another extension and
+press **Call**. Dial `600` for the echo test.
+
+The panel is served by nginx on port `8443` with your Let's Encrypt
+certificate, and the SIP WebSocket is proxied to Asterisk internally - so only
+`8443/tcp` needs to be open for it.
+
+### Softphone apps (option A)
 
 Point any SIP softphone (Zoiper, Linphone, Groundwire, ...) at the server:
 
